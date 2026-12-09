@@ -34,10 +34,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Checkout laravelv/framework
+      - name: Checkout laravelv/laravel
         uses: actions/checkout@v4
         with:
-          repository: laravelv/framework
+          repository: laravelv/laravel
           ref: main
           path: framework
       - name: Mirror conformance
