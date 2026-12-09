@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install V 0.5.2 (prebuilt)
+        run: |
+          curl -fsSL -o /tmp/v_linux.zip https://github.com/vlang/v/releases/download/0.5.2/v_linux.zip
+          rm -rf "$HOME/vlang" && mkdir -p "$HOME/vlang"
+          unzip -q /tmp/v_linux.zip -d "$HOME/vlang"
+          if [ -x "$HOME/vlang/v/v" ]; then echo "$HOME/vlang/v" >> "$GITHUB_PATH"; else echo "$HOME/vlang" >> "$GITHUB_PATH"; fi
+      - name: Check V
+        run: v version
+      - name: Format check
+        run: v fmt -l .
+      - name: Vet
+        run: v vet .
+      - name: Tests
+        run: v test .
+
+  conformance:
+    # Canonical ownership: framework/fuse.v is the source of truth; this
+    # package mirrors it (module line normalized). Any drift fails here.
+    # Pin the framework tag once the Fuse release is tagged.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Checkout laravelv/framework
+        uses: actions/checkout@v4
+        with:
+          repository: laravelv/framework
+          ref: main
+          path: framework
+      - name: Mirror conformance
+        run: |
+          set -e
+          norm() { sed -e "s/^module laravel$/module fuse/" "$1"; }
+          diff -u <(norm framework/fuse.v) fuse.v || (echo "drift: fuse.v" && exit 1)
+          echo 'mirrors in sync'
