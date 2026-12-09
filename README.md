@@ -28,16 +28,16 @@ probe tests recovery, and a success closes the circuit.
 ```sh
 mkdir -p .vmodules/laravelv
 git clone https://github.com/laravelv/fuse .vmodules/laravelv/fuse
-git clone https://github.com/laravelv/framework .vmodules/laravel
+git clone https://github.com/laravelv/framework .vmodules/laravelv/laravel
 ```
 
 The Laravel V framework carries the queue middleware, CLI commands and status
-page (`import laravel`); this package is the standalone breaker core.
+page (`import laravelv.laravel`); this package is the standalone breaker core.
 
 ## Use
 
 ```v
-import fuse
+import laravelv.fuse
 
 mut cfg := fuse.load_config_from_env()
 cfg.services['stripe'] = fuse.ServiceConfig{
