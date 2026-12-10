@@ -12,9 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install V 0.5.2 (prebuilt)
+      - name: Install V 0.5.3 (prebuilt)
         run: |
-          curl -fsSL -o /tmp/v_linux.zip https://github.com/vlang/v/releases/download/0.5.2/v_linux.zip
+          curl -fsSL -o /tmp/v_linux.zip https://github.com/vlang/v/releases/download/0.5.3/v_linux.zip
           rm -rf "$HOME/vlang" && mkdir -p "$HOME/vlang"
           unzip -q /tmp/v_linux.zip -d "$HOME/vlang"
           if [ -x "$HOME/vlang/v/v" ]; then echo "$HOME/vlang/v" >> "$GITHUB_PATH"; else echo "$HOME/vlang" >> "$GITHUB_PATH"; fi

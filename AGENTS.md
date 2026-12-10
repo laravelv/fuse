@@ -12,4 +12,4 @@ Standalone Fuse circuit-breaker core (no framework imports).
 - `MemoryStore` is single-process and non-atomic. The framework's `RedisFuseStore`
   is the production store; `FileFuseStore` covers one host sharing a
   filesystem and is documented as non-atomic.
-- Verify: `v fmt -l . && v vet . && v test .` (stock V 0.5.2 loop before push).
+- Verify: `v fmt -l . && v vet . && v test .` (stock V 0.5.3 loop before push).
